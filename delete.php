@@ -1,9 +1,13 @@
 <?php
 
+require('connection.php');
+
 if ($_GET != null) {
-    $id = $_GET['id'];
+	$id = $_GET['id'];
+	
+	$sqlDelete = 'DELETE FROM professors WHERE id = :id;';
+	$statement = $pdo->prepare($sqlDelete);
+	$statement->execute(['id' => $id]);
 
-    // Delete the record
-
-    header('Location: admin.php?msg=deleted');
+	header('Location: admin.php?msg=deleted');
 }
